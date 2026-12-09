@@ -44,6 +44,7 @@
       background-color: #000000;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
     .signage-date {
       border-bottom: 2px solid #ffffff;
@@ -70,6 +71,7 @@
       margin-bottom: 4px;
       letter-spacing: 0.2em;
       line-height: 1.1;
+      flex-shrink: 0;
     }
     .signage-content {
       color: #ffffff;
@@ -95,7 +97,7 @@
       margin-bottom: 0.15em;
     }
     .period-text {
-      font-size: 12px;
+      font-size: 0.8em;
       color: #cccccc;
     }
     .notice-text {
@@ -115,7 +117,7 @@
       <div class="signage-cell">
         <div class="signage-title">出 張</div>
         <div class="signage-content">
-          <div class=" data-badge">長瀬(1400)</div><div class=" data-badge">小島(1400)</div>
+          <div class="data-badge">長瀬(1400)</div><div class="data-badge">小島(1400)</div>
         </div>
       </div>
 
@@ -137,24 +139,40 @@
       <div class="signage-cell">
         <div class="signage-title">年 休</div>
         <div class="signage-content signage-content-leave">
-          <div class=" data-badge-leave">岡本</div>
+          <div class="data-badge-leave">岡本</div>
         </div>
       </div>
 
       <div class="signage-cell">
         <div class="signage-title">遅 刻</div>
         <div class="signage-content">
-          <div class=" data-badge">島崎(1110)</div>
+          <div class="data-badge">島崎(1110)</div>
         </div>
       </div>
 
       <div class="signage-cell">
         <div class="signage-title">早 退</div>
         <div class="signage-content">
-          <div class=" data-badge">清水(PM)</div><div class=" data-badge">竹内勲(1330)</div><div class=" data-badge">小宮(PM)</div>
+          <div class="data-badge">清水(PM)</div><div class="data-badge">竹内勲(1330)</div><div class="data-badge">小宮(PM)</div>
         </div>
       </div>
     </div>
   </div>
+  <script>
+    (function() {
+      var contents = document.querySelectorAll('.signage-content');
+      for (var i = 0; i < contents.length; i++) {
+        var el = contents[i];
+        var fontSize = 15;
+        el.style.fontSize = fontSize + 'px';
+        var guard = 0;
+        while ((el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth) && fontSize > 9 && guard < 15) {
+          fontSize -= 0.5;
+          el.style.fontSize = fontSize + 'px';
+          guard++;
+        }
+      }
+    })();
+  </script>
 </body>
 </html>
